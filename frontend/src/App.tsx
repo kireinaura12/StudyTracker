@@ -15,7 +15,12 @@ import { SystemState } from "./components/pixel/SystemState";
 import { ActivatePage } from "./pages/ActivatePage";
 import { DesignSystemPage } from "./pages/DesignSystemPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MentorPlanBuilderPage } from "./pages/mentor/MentorPlanBuilderPage";
 import { MentorStudentsM1Panel } from "./pages/mentor/MentorStudentsM1Panel";
+import { StudentHomePage } from "./pages/student/StudentHomePage";
+import { TaskDetailPlaceholderPage } from "./pages/student/TaskDetailPlaceholderPage";
+import { WeeklyDetailPage } from "./pages/student/WeeklyDetailPage";
+import { WeeklyPlanPage } from "./pages/student/WeeklyPlanPage";
 import { AuthProvider, useAuth } from "./stores/AuthContext";
 import type { UserRole } from "./api/auth";
 
@@ -206,11 +211,7 @@ export const App: React.FC = () => {
               <RequireAuth>
                 <RequireRole role="student">
                   <AppShell>
-                    <PlaceholderView
-                      title="Beranda Siswa"
-                      milestone="MILESTONE 2"
-                      description="Target PTN → Countdown UTBK 2027 → Progres Mingguan → Hari Ini & Pengingat akan dibangun pada Milestone 2."
-                    />
+                    <StudentHomePage />
                   </AppShell>
                 </RequireRole>
               </RequireAuth>
@@ -222,11 +223,7 @@ export const App: React.FC = () => {
               <RequireAuth>
                 <RequireRole role="student">
                   <AppShell>
-                    <PlaceholderView
-                      title="Rencana Mingguan"
-                      milestone="MILESTONE 2"
-                      description="Pemilih minggu (Sen–Min WIB), Day Tiles, daftar tugas harian, dan tombol Catatan bebas."
-                    />
+                    <WeeklyPlanPage />
                   </AppShell>
                 </RequireRole>
               </RequireAuth>
@@ -238,11 +235,7 @@ export const App: React.FC = () => {
               <RequireAuth>
                 <RequireRole role="student">
                   <AppShell>
-                    <PlaceholderView
-                      title="Detail Minggu"
-                      milestone="MILESTONE 2"
-                      description="Tugas dikelompokkan berdasarkan status: Perlu revisi, Menunggu review, Belum dikerjakan, Disetujui."
-                    />
+                    <WeeklyDetailPage />
                   </AppShell>
                 </RequireRole>
               </RequireAuth>
@@ -254,11 +247,7 @@ export const App: React.FC = () => {
               <RequireAuth>
                 <RequireRole role="student">
                   <AppShell>
-                    <PlaceholderView
-                      title="Detail Tugas & Kirim"
-                      milestone="MILESTONE 3"
-                      description="Unggah berkas langsung ke Google Drive (maks 5 berkas, 20 MB per berkas) dengan progres per berkas."
-                    />
+                    <TaskDetailPlaceholderPage />
                   </AppShell>
                 </RequireRole>
               </RequireAuth>
@@ -352,11 +341,7 @@ export const App: React.FC = () => {
               <RequireAuth>
                 <RequireRole role="mentor">
                   <AppShell>
-                    <PlaceholderView
-                      title="Penyusun Rencana Mingguan"
-                      milestone="MILESTONE 2"
-                      description="Buat tugas per siswa, salin ke siswa lain, duplikat minggu lalu, dan pindahkan tugas belum selesai."
-                    />
+                    <MentorPlanBuilderPage />
                   </AppShell>
                 </RequireRole>
               </RequireAuth>

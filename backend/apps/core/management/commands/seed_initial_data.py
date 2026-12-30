@@ -1,13 +1,15 @@
 """Idempotent seed command for UTBK-SNBT 2027 subtests, AppSettings, PTNs, and optional demo users."""
-from datetime import date
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.accounts.models import User
+from apps.core.wib import WIB, get_week_start
 from apps.curriculum.models import AppSettings, Subtest
 from apps.goals.models import Program, University
+from apps.plans.models import Task
 
 SUBTESTS_DATA = [
     {
@@ -266,6 +268,11 @@ class Command(BaseCommand):
             action="store_true",
             help="Also create 1 demo mentor and 4 demo student accounts for local testing.",
         )
+        parser.add_argument(
+            "--with-demo-tasks",
+            action="store_true",
+            help="Also seed current-week demo study plans (requires demo users).",
+        )
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -326,10 +333,85 @@ class Command(BaseCommand):
                     user.save()
                     demo_created += 1
 
+        demo_tasks_created = 0
+        if options["with_demo_tasks"]:
+            mentor = User.objects.filter(role=User.Role.MENTOR).first()
+            raka = User.objects.filter(email="raka@studytracker.local").first()
+            nadia = User.objects.filter(email="nadia@studytracker.local").first()
+            bima = User.objects.filter(email="bima@studytracker.local").first()
+            siti = User.objects.filter(email="siti@studytracker.local").first()
+
+            if mentor and raka:
+                week_start = get_week_start()
+                raka_specs = [
+                    # Weight 10 total: 6 approved (60%), 2 submitted (20% waiting), 1 todo, 1 revision_needed
+                    ("pu", 0, "Latihan Paket #04 — Penalaran Deduktif", "Kerjakan 20 soal dalam 20 menit lalu unggah foto coretan.", 1, Task.Status.TODO),
+                    ("pk", 0, "Aljabar & Peluang (20 soal)", "Tulis langkah lengkap untuk setiap nomor sebelum mengunggah PDF.", 2, Task.Status.SUBMITTED),
+                    ("lbi", 1, "Reading Comprehension Set B", "Baca 3 teks bahasa Inggris dan tandai main idea serta inference.", 2, Task.Status.APPROVED),
+                    ("pm", 2, "Soal Cerita Fungsi & Statistika", "Periksa kembali nomor 8 dan lampirkan sketsa grafik.", 1, Task.Status.REVISION_NEEDED),
+                    ("ppu", 3, "Sinonim & Makna Kontekstual (20 soal)", "Kerjakan 20 soal dalam 15 menit lalu unggah catatan kesalahan.", 2, Task.Status.APPROVED),
+                    ("pbm", 4, "PUEBI & Kalimat Efektif Set 2", "Ringkas aturan tanda baca yang paling sering salah.", 2, Task.Status.APPROVED),
+                ]
+                for sub_id, day_offset, title, instr, weight, st in raka_specs:
+                    due_dt = datetime.combine(
+                        week_start + timedelta(days=day_offset),
+                        time(21, 0),
+                        tzinfo=WIB,
+                    )
+                    _, created = Task.objects.get_or_create(
+                        student=raka,
+                        week_start=week_start,
+                        title=title,
+                        defaults={
+                            "subtest_id": sub_id,
+                            "due_date": due_dt,
+                            "instructions": instr,
+                            "weight": weight,
+                            "status": st,
+                            "created_by": mentor,
+                        },
+                    )
+                    if created:
+                        demo_tasks_created += 1
+
+                other_specs = [
+                    (nadia, "pu", 1, "Latihan Paket #04 — Penalaran Deduktif", 2, Task.Status.SUBMITTED),
+                    (nadia, "lip", 3, "Teks Sains: Ekologi & Energi", 2, Task.Status.APPROVED),
+                    (bima, "pm", 0, "Fungsi Kuadrat & Pertidaksamaan", 2, Task.Status.REVISION_NEEDED),
+                    (bima, "pk", 2, "Geometri Bidang Datar (15 soal)", 2, Task.Status.TODO),
+                    (siti, "lbi", 1, "Vocabulary & Inference Drill", 2, Task.Status.APPROVED),
+                    (siti, "pbm", 4, "Kepaduan Paragraf Set A", 1, Task.Status.APPROVED),
+                ]
+                for student_obj, sub_id, day_offset, title, weight, st in other_specs:
+                    if not student_obj:
+                        continue
+                    due_dt = datetime.combine(
+                        week_start + timedelta(days=day_offset),
+                        time(21, 0),
+                        tzinfo=WIB,
+                    )
+                    _, created = Task.objects.get_or_create(
+                        student=student_obj,
+                        week_start=week_start,
+                        title=title,
+                        defaults={
+                            "subtest_id": sub_id,
+                            "due_date": due_dt,
+                            "instructions": "Kerjakan latihan sesuai target waktu WIB dan unggah hasil kerja.",
+                            "weight": weight,
+                            "status": st,
+                            "created_by": mentor,
+                        },
+                    )
+                    if created:
+                        demo_tasks_created += 1
+
         self.stdout.write(
             self.style.SUCCESS(
                 f"Seed selesai: {len(SUBTESTS_DATA)} subtes, 1 AppSettings, "
                 f"{len(PTN_DATA)} PTN, {program_count} prodi"
-                + (f", {demo_created} akun demo baru." if options["with_demo_users"] else ".")
+                + (f", {demo_created} akun demo baru" if options["with_demo_users"] else "")
+                + (f", {demo_tasks_created} tugas demo baru" if options["with_demo_tasks"] else "")
+                + "."
             )
         )
