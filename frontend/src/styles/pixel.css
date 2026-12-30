@@ -1,0 +1,277 @@
+/* Card Style #04 — Clean 45° Stepped Pixel (NO offset drop shadows, NO rounded pills) */
+
+/* Subtle pixel sky backdrop matching Figma screens */
+.pixel-sky-canvas {
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(180deg, #b8e3ff 0%, #d8f0ff 42%, #eaf6ff 72%, #c9e8a8 72%, #9ad176 86%, #6cb35c 100%);
+  background-attachment: fixed;
+}
+
+/* 45° stepped pixel outer frame (2px crisp Navy outline) */
+.pixel-frame {
+  background-color: var(--color-navy);
+  padding: 2px;
+  box-shadow: none;
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 2px,
+    calc(100% - 4px) 2px,
+    calc(100% - 4px) 4px,
+    calc(100% - 2px) 4px,
+    calc(100% - 2px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 2px) calc(100% - 6px),
+    calc(100% - 2px) calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 2px),
+    calc(100% - 6px) calc(100% - 2px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 2px),
+    4px calc(100% - 2px),
+    4px calc(100% - 4px),
+    2px calc(100% - 4px),
+    2px calc(100% - 6px),
+    0 calc(100% - 6px),
+    0 6px,
+    2px 6px,
+    2px 4px,
+    4px 4px,
+    4px 2px,
+    6px 2px
+  );
+}
+
+/* Inner stepped surface sitting inside 2px .pixel-frame */
+.pixel-frame-inner {
+  background-color: var(--color-white);
+  overflow: hidden;
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 2px,
+    calc(100% - 2px) 2px,
+    calc(100% - 2px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 4px) calc(100% - 2px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 2px),
+    2px calc(100% - 2px),
+    2px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    2px 4px,
+    2px 2px,
+    4px 2px
+  );
+}
+
+/* Cool-slate 4px inner bottom bevel for Style #04 cards & window bodies */
+.pixel-bevel-bottom {
+  box-shadow: inset 0 -4px 0 var(--color-bevel);
+}
+
+/* Subtle top inner highlight on colored PixelWindow title bars */
+.pixel-window-bar {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  border-bottom: 2px solid var(--color-navy);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Bevelled Pixel Button (min 44x44px, zero external drop shadow) */
+.pixel-btn-frame {
+  display: inline-flex;
+  background-color: var(--color-navy);
+  padding: 2px;
+  min-height: 44px;
+  min-width: 44px;
+  clip-path: polygon(
+    2px 0,
+    calc(100% - 2px) 0,
+    calc(100% - 2px) 2px,
+    100% 2px,
+    100% calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%,
+    2px 100%,
+    2px calc(100% - 2px),
+    0 calc(100% - 2px),
+    0 2px,
+    2px 2px
+  );
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(46, 47, 107, 0.28);
+  transition: background-color 120ms ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  box-shadow:
+    inset 0 3px 0 rgba(46, 47, 107, 0.28),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.pixel-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Typography utilities matching Option I */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive shell breakpoints (exact 5 Figma viewports) */
+.shell-bottom-bar {
+  display: flex;
+}
+.shell-narrow-rail {
+  display: none;
+}
+.shell-tablet-rail {
+  display: none;
+}
+.shell-desktop-sidebar {
+  display: none;
+}
+
+/* Phone Landscape: max-height 480px & landscape */
+@media (max-height: 480px) and (orientation: landscape) {
+  .shell-bottom-bar {
+    display: none;
+  }
+  .shell-narrow-rail {
+    display: flex;
+  }
+  .shell-tablet-rail {
+    display: none;
+  }
+  .shell-desktop-sidebar {
+    display: none;
+  }
+}
+
+/* Tablet Landscape: 1024px - 1279px (excluding short phone landscape) */
+@media (min-width: 1024px) and (max-width: 1279px) and (min-height: 481px) {
+  .shell-bottom-bar {
+    display: none;
+  }
+  .shell-narrow-rail {
+    display: none;
+  }
+  .shell-tablet-rail {
+    display: flex;
+  }
+  .shell-desktop-sidebar {
+    display: none;
+  }
+}
+
+/* Desktop: >= 1280px */
+@media (min-width: 1280px) and (min-height: 481px) {
+  .shell-bottom-bar {
+    display: none;
+  }
+  .shell-narrow-rail {
+    display: none;
+  }
+  .shell-tablet-rail {
+    display: none;
+  }
+  .shell-desktop-sidebar {
+    display: flex;
+  }
+}
+
+/* M1 Animations (automatically disabled under prefers-reduced-motion) */
+@keyframes pixel-block-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pixel-mascot-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pixel-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.pixel-block-animate {
+  animation: pixel-block-reveal 160ms steps(2, end) both;
+}
+
+.pixel-mascot-celebrate {
+  animation: pixel-mascot-hop 700ms steps(2, end) infinite;
+}
+
+.pixel-skeleton {
+  animation: pixel-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

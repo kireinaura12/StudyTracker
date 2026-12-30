@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  /* Exact Figma Design-Locked Color Tokens (Zero Pastel Card Wash) */
+  --color-navy: #2E2F6B;
+  --color-navy-muted: #5D5F96;
+  --color-indigo: #4B50B8;
+  --color-indigo-hover: #6166CC;
+  --color-indigo-pressed: #383C94;
+  --color-retro-blue: #3D6CE8;
+  --color-retro-berry: #C93B87;
+  --color-emerald: #168054;
+  --color-gold: #F5B82E;
+  --color-crimson: #DC3E55;
+  --color-canvas: #EAF6FF;
+  --color-bevel: #C7D8EE;
+  --color-white: #FFFFFF;
+
+  /* Option I Typography */
+  --font-display: "Tektur", sans-serif;
+  --font-body: "B612", sans-serif;
+  --font-mono: "B612 Mono", monospace;
+}
+
+@theme {
+  --color-navy: #2E2F6B;
+  --color-navy-muted: #5D5F96;
+  --color-indigo: #4B50B8;
+  --color-indigo-hover: #6166CC;
+  --color-indigo-pressed: #383C94;
+  --color-retro-blue: #3D6CE8;
+  --color-retro-berry: #C93B87;
+  --color-emerald: #168054;
+  --color-gold: #F5B82E;
+  --color-crimson: #DC3E55;
+  --color-canvas: #EAF6FF;
+  --color-bevel: #C7D8EE;
+  --color-surface: #FFFFFF;
+
+  --font-display: "Tektur", sans-serif;
+  --font-body: "B612", sans-serif;
+  --font-mono: "B612 Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 23px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}

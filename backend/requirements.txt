@@ -1,0 +1,13 @@
+Django>=5.2,<7.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.4
+django-cors-headers>=4.6
+django-filter>=24.3
+python-dotenv>=1.0
+dj-database-url>=2.3
+tzdata>=2024.1
+cryptography>=44.0
+google-auth>=2.37
+google-auth-oauthlib>=1.2
+google-api-python-client>=2.160
+requests>=2.32
