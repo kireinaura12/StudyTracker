@@ -40,7 +40,12 @@ export const PixelDialog: React.FC<PixelDialogProps> = ({
       }}
     >
       <div className="w-full max-w-md">
-        <PixelWindow title={title} variant={variant} bodyClassName="p-5">
+        <PixelWindow
+          title={title}
+          variant={variant}
+          onClose={onClose}
+          bodyClassName="p-5"
+        >
           {children}
         </PixelWindow>
       </div>
@@ -89,17 +94,12 @@ export const PixelSheet: React.FC<PixelSheetProps> = ({
       }}
     >
       <div className="max-h-[85vh] w-full overflow-y-auto p-3 pb-[calc(12px+env(safe-area-inset-bottom))] lg:max-h-screen lg:max-w-md lg:p-4">
-        <PixelWindow title={title} variant={variant} bodyClassName="p-4 space-y-4">
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup panel"
-              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-2 border-[var(--color-navy)] bg-white text-[var(--color-navy)] hover:bg-[var(--color-canvas)]"
-            >
-              <PixelIcon name="x" size={16} />
-            </button>
-          </div>
+        <PixelWindow
+          title={title}
+          variant={variant}
+          onClose={onClose}
+          bodyClassName="p-4 space-y-4"
+        >
           {children}
         </PixelWindow>
       </div>

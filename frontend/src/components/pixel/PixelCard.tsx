@@ -18,7 +18,7 @@ export const PixelCard: React.FC<PixelCardProps> = ({
 }) => {
   return (
     <div className={`pixel-frame ${className}`}>
-      <div className={`pixel-frame-inner pixel-bevel-bottom ${bodyClassName}`}>
+      <div className={`pixel-frame-inner pixel-bevel-bottom flex-1 ${bodyClassName}`}>
         {children}
       </div>
     </div>

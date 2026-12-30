@@ -10,6 +10,8 @@
 
 /* 45° stepped pixel outer frame (2px crisp Navy outline) */
 .pixel-frame {
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-navy);
   padding: 2px;
   box-shadow: none;
@@ -47,6 +49,7 @@
 
 /* Inner stepped surface sitting inside 2px .pixel-frame */
 .pixel-frame-inner {
+  flex: 1 1 auto;
   background-color: var(--color-white);
   overflow: hidden;
   clip-path: polygon(
